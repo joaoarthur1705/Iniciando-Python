@@ -1,0 +1,40 @@
+import os
+
+def limpar():
+    os.system("cls" if os.name == "nt" else "clear")
+
+try:
+    print("Vamos calcular os valores da sua conta de Energia!")
+    print()
+
+    valorant = int(input("Digite o valor anterior: "))
+    print()
+    valoratu = int(input("Digite o valor atual: "))
+    print()
+    valorkwh = float(input("Digite o valor do KHW no seu estado: "))
+    print()
+    taxaicms = int(input("Digite o percentual do ICMS no seu estado: "))
+    print()
+    taxailupub = int(input("Digite porcentagem da taxa de iluminação pública no seu município: "))
+    print()
+    taxaband = float(input("Digite o percentual da taxa de bandeira: "))
+    print()
+
+    consumokhw = valoratu - valorant
+    valorbase = consumokhw * valorkwh
+    valoricms = valorbase * (taxaicms / 100)
+    valorilupub = valorbase * (taxailupub / 100)
+    valorband = valorbase * (taxaband / 100)
+    valortotal = valorbase + valoricms + valorilupub + valorband
+
+    print(f"Seu consumo no mês é de {consumokhw} KWH")
+    print(f"O valor base da sua conta é de {valorbase} reais")
+    print(f"O valor do seu ICMS é de {valoricms} reais")
+    print(f"O valor da iluminação pública é de {valorilupub} reais")
+    print(f"O valor da sua taxa de bandeira é de {valorband} reais")
+    print(f"O valor total da sua conta é de {valortotal} reais")
+except ValueError:
+    print("Coloque somente o que foi pedido!")
+
+input("Pressione Enter para limpar")
+limpar()
