@@ -11,19 +11,22 @@ while True:
     numero_da_sorte = random.randint (1, 60)
 
     try:
-        num1 = int(input("Digite o primeiro número: "\n))
+        num1 = int(input("Digite o primeiro número: "))
+        print()
 
         if num1 == numero_da_sorte:
             print(f"Párabens!! Você acertou, o número era {numero_da_sorte}")
         else:
             print("Você errou!!")
-            num2 = int(input("Digite o segundo número: "\n))
+            num2 = int(input("Digite o segundo número: "))
+            print()
 
             if num2 == numero_da_sorte:
                 print(f"Párabens!! Você acertou, o número era {numero_da_sorte}")
             else:
                 print("Você errou!!")
-                num3 = int(input("Digite o terceiro número número: "\n))
+                num3 = int(input("Digite o terceiro número número: "))
+                print()
 
                 if num3 == numero_da_sorte:
                     print(f"Párabens!! Você acertou, o número era {numero_da_sorte}")
